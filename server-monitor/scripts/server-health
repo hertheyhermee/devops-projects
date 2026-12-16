@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+# ==========================================
+# Production Server Health Monitor
+# Purpose: Monitor CPU, RAM and disk usage
+# ==========================================
+
+set -Eeuo pipefail
+
+# Monitoring thresholds
+CPU_WARN=1.0
+CPU_CRITICAL=1.5
+
+MEMORY_WARN=80
+MEMORY_CRITICAL=90
+
+DISK_WARN=80
+DISK_CRITICAL=90
+
+# Overall health status
+OVERALL_STATUS=0
