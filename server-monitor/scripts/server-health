@@ -19,3 +19,33 @@ DISK_CRITICAL=90
 
 # Overall health status
 OVERALL_STATUS=0
+
+# ------------------------------------------
+# Function 1: Display monitoring information
+# ------------------------------------------
+
+log() {
+    printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$1"
+}
+
+# ------------------------------------------
+# Function 2: Classify resource health
+# ------------------------------------------
+
+classify() {
+    local value="$1"
+    local warning="$2"
+    local critical="$3"
+
+    if awk -v v="$value" -v c="$critical" \
+        'BEGIN { exit !(v >= c) }'; then
+        echo "CRITICAL"
+
+    elif awk -v v="$value" -v w="$warning" \
+        'BEGIN { exit !(v >= w) }'; then
+        echo "WARNING"
+
+    else
+        echo "HEALTHY"
+    fi
+}
