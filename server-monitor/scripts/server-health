@@ -49,3 +49,32 @@ classify() {
         echo "HEALTHY"
     fi
 }
+
+# ------------------------------------------
+# Function 3: Check a resource
+# ------------------------------------------
+
+check_resource() {
+    local name="$1"
+    local value="$2"
+    local warning="$3"
+    local critical="$4"
+    local unit="$5"
+
+    local result
+
+    result=$(classify "$value" "$warning" "$critical")
+
+    log "$name: $value$unit [$result]"
+
+    case "$result" in
+        WARNING)
+            if (( OVERALL_STATUS < 1 )); then
+                OVERALL_STATUS=1
+            fi
+            ;;
+        CRITICAL)
+            OVERALL_STATUS=2
+            ;;
+    esac
+}
