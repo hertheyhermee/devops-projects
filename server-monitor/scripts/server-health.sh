@@ -139,5 +139,11 @@ main() {
         "$MEMORY_CRITICAL" \
         "%"
 
-        
+    # Root filesystem usage
+    DISK_USAGE=$(df -P / | awk '
+        NR==2 { 
+            gsub(/%/, "", $5); 
+            print $5 
+        }
+    ')
 }
