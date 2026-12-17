@@ -130,6 +130,14 @@ main() {
         /Mem:/ { 
             printf "%.0f", (($2 - $7) / $2) * 100 
         }
-    ') 
+    ')
+
+    check_resource \
+        "Memory usage" \
+        "$MEMORY_USAGE" \
+        "$MEMORY_WARN" \
+        "$MEMORY_CRITICAL" \
+        "%"
+
         
 }
