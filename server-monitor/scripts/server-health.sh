@@ -116,7 +116,8 @@ main() {
     CPU_LOAD=$(awk \
         -v load="$LOAD_1M" \
         -v cores="$CPU_CORES" \
-        'BEGIN { printf "%.2f", load / cores }')
+        'BEGIN { printf "%.2f", load / cores }
+    ')
 
     check_resource \
     "CPU load per core" \
