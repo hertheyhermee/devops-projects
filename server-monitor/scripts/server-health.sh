@@ -124,4 +124,12 @@ main() {
     "$CPU_WARN" \
     "$CPU_CRITICAL" \
     ""
+
+    # Memory usage percentage
+    MEMORY_USAGE=$(free -b | awk '
+        /Mem:/ { 
+            printf "%.0f", (($2 - $7) / $2) * 100 
+        }
+    ') 
+        
 }
