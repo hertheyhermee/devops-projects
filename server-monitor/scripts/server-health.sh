@@ -155,6 +155,21 @@ main() {
         "%"
 
     # Final status report
-    # case "$OVERALL_STATUS" in
-    #     0)
+    case "$OVERALL_STATUS" in
+        0)
+            log "SERVER STATUS: HEALTHY"
+            ;;
+        1)
+            log "SERVER STATUS: WARNING - Investigation recommended"
+            ;;
+        2)
+            log "SERVER STATUS: CRITICAL - Immediate investigation required"
+            ;;
+    esac
+
+    log "Monitoring completed."
+
+    return "$OVERALL_STATUS"
 }
+
+main
