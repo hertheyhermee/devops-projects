@@ -146,4 +146,15 @@ main() {
             print $5 
         }
     ')
+
+    check_resource \
+        "Disk usage" \
+        "$DISK_USAGE" \
+        "$DISK_WARN" \
+        "$DISK_CRITICAL" \
+        "%"
+
+    # Final status report
+    # case "$OVERALL_STATUS" in
+    #     0)
 }
