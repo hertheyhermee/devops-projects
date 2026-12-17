@@ -101,3 +101,27 @@ check_resource() {
             ;;
     esac
 }
+
+# ------------------------------------------
+# Main monitoring process
+# ------------------------------------------
+
+main() {
+    log "Starting server health monitoring..."
+
+    # CPU load per core is obtained from the first field of the uptime command output.
+    read -r LOAD_1M _ < /proc/loadavg
+    CPU_CORES=$(nproc)
+
+    CPU_LOAD=$(awk \
+        -v load="$LOAD_1M" \
+        -v cores="$CPU_CORES" \
+        'BEGIN { printf "%.2f", load / cores }')
+
+    check_resource \
+    "CPU load per core" \
+    "$CPU_LOAD" \
+    "$CPU_WARN" \
+    "$CPU_CRITICAL" \
+    ""
+}
